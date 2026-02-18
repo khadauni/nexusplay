@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxy Commander - Coming Soon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0f;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0a0f 0%, #0f1f3f 100%);
+            z-index: -1;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #ffffff;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: twinkle-star 3s infinite ease-in-out;
+        }
+
+        @keyframes twinkle-star {
+            0%, 100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #00d4ff;
+            border-radius: 50%;
+            opacity: 0.8;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.8);
+            animation: orbit-particle 15s infinite linear;
+        }
+
+        @keyframes orbit-particle {
+            0% {
+                transform: translateX(100px) rotateZ(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateX(100px) rotateZ(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        .title {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #00d4ff 0%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            animation: space-glow 2s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+        }
+
+        @keyframes space-glow {
+            0%, 100% {
+                filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.4)) drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+            }
+            50% {
+                filter: drop-shadow(0 0 40px rgba(0, 212, 255, 0.6)) drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+            }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #00d4ff;
+            letter-spacing: 2px;
+            animation: fade-in-out 3s ease-in-out infinite;
+        }
+
+        @keyframes fade-in-out {
+            0%, 100% {
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .accent-line {
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4ff 0%, #ffffff 50%, transparent 100%);
+            margin: 2rem auto;
+            animation: expand 2s ease-in-out infinite;
+        }
+
+        @keyframes expand {
+            0%, 100% {
+                width: 200px;
+                opacity: 0.5;
+            }
+            50% {
+                width: 250px;
+                opacity: 1;
+            }
+        }
+
+        .space-icon {
+            font-size: 5rem;
+            margin: 2rem 0;
+            animation: float-space 3s ease-in-out infinite;
+        }
+
+        @keyframes float-space {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-25px);
+            }
+        }
+
+        .status {
+            font-size: 1rem;
+            color: #00d4ff;
+            margin-top: 3rem;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+    <div class="stars" id="stars"></div>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <div class="space-icon">🛸</div>
+        <h1 class="title">Galaxy Commander</h1>
+        <div class="accent-line"></div>
+        <p class="subtitle">Coming Soon</p>
+        <p class="status">Conquer the cosmos...</p>
+    </div>
+
+    <script>
+        // Create background stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Create orbiting particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 12; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = 50 + '%';
+            particle.style.top = 50 + '%';
+            particle.style.animation = `orbit-particle ${12 + Math.random() * 8}s infinite linear`;
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            particle.style.transform = `rotate(${(i / 12) * 360}deg)`;
+            particlesContainer.appendChild(particle);
+        }
+    </script>
+</body>
+</html>

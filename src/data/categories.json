@@ -1,0 +1,74 @@
+[
+  {
+    "id": "cat_001",
+    "slug": "action",
+    "name": "Action",
+    "description": "Fast-paced games with intense combat and thrilling challenges",
+    "icon": "Zap",
+    "color": "#ef4444",
+    "gameCount": 0
+  },
+  {
+    "id": "cat_002",
+    "slug": "puzzle",
+    "name": "Puzzle",
+    "description": "Brain-teasing games that challenge your logic and creativity",
+    "icon": "Puzzle",
+    "color": "#a855f7",
+    "gameCount": 0
+  },
+  {
+    "id": "cat_003",
+    "slug": "arcade",
+    "name": "Arcade",
+    "description": "Classic arcade-style games with simple controls and addictive gameplay",
+    "icon": "Gamepad2",
+    "color": "#3b82f6",
+    "gameCount": 0
+  },
+  {
+    "id": "cat_004",
+    "slug": "racing",
+    "name": "Racing",
+    "description": "High-speed racing games with exciting tracks and vehicles",
+    "icon": "Car",
+    "color": "#06b6d4",
+    "gameCount": 0
+  },
+  {
+    "id": "cat_005",
+    "slug": "rpg",
+    "name": "RPG",
+    "description": "Role-playing adventures with rich stories and character progression",
+    "icon": "Sword",
+    "color": "#f59e0b",
+    "gameCount": 0
+  },
+  {
+    "id": "cat_006",
+    "slug": "strategy",
+    "name": "Strategy",
+    "description": "Strategic thinking games that test your planning and tactics",
+    "icon": "Brain",
+    "color": "#22c55e",
+    "gameCount": 0
+  },
+  {
+    "id": "cat_007",
+    "slug": "sports",
+    "name": "Sports",
+    "description": "Competitive sports games from football to basketball and more",
+    "icon": "Trophy",
+    "color": "#ec4899",
+    "gameCount": 0
+  },
+  {
+    "id": "cat_008",
+    "slug": "adventure",
+    "name": "Adventure",
+    "description": "Explore vast worlds and embark on epic quests",
+    "icon": "Compass",
+    "color": "#8b5cf6",
+    "gameCount": 0
+  }
+]

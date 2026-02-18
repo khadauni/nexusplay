@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#000011"/>
+      <stop offset="50%" style="stop-color:#000833"/>
+      <stop offset="100%" style="stop-color:#0a1a55"/>
+    </linearGradient>
+    <radialGradient id="nebula" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#1a3366;stop-opacity:0.4"/>
+      <stop offset="100%" style="stop-color:#1a3366;stop-opacity:0"/>
+    </radialGradient>
+    <filter id="starGlow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <ellipse cx="400" cy="225" rx="300" ry="180" fill="url(#nebula)"/>
+  <!-- Star field -->
+  <circle cx="50" cy="30" r="1.5" fill="#fff" opacity="0.9"/>
+  <circle cx="120" cy="80" r="1" fill="#fff" opacity="0.7"/>
+  <circle cx="200" cy="40" r="2" fill="#fff" opacity="0.8"/>
+  <circle cx="280" cy="100" r="1" fill="#fff" opacity="0.6"/>
+  <circle cx="350" cy="25" r="1.5" fill="#fff" opacity="0.8"/>
+  <circle cx="450" cy="60" r="1" fill="#fff" opacity="0.7"/>
+  <circle cx="520" cy="30" r="2" fill="#fff" opacity="0.9"/>
+  <circle cx="600" cy="70" r="1" fill="#fff" opacity="0.6"/>
+  <circle cx="680" cy="40" r="1.5" fill="#fff" opacity="0.8"/>
+  <circle cx="750" cy="90" r="1" fill="#fff" opacity="0.7"/>
+  <circle cx="80" cy="180" r="1" fill="#fff" opacity="0.5"/>
+  <circle cx="160" cy="250" r="1.5" fill="#fff" opacity="0.6"/>
+  <circle cx="720" cy="200" r="1" fill="#fff" opacity="0.5"/>
+  <circle cx="760" cy="300" r="1.5" fill="#fff" opacity="0.6"/>
+  <circle cx="100" cy="370" r="1" fill="#fff" opacity="0.5"/>
+  <circle cx="300" cy="400" r="1.5" fill="#fff" opacity="0.6"/>
+  <circle cx="500" cy="390" r="1" fill="#fff" opacity="0.5"/>
+  <circle cx="700" cy="410" r="1.5" fill="#fff" opacity="0.6"/>
+  <!-- Planet -->
+  <circle cx="650" cy="130" r="30" fill="#0a1a44" stroke="#334488" stroke-width="1.5" opacity="0.6"/>
+  <ellipse cx="650" cy="130" rx="45" ry="8" fill="none" stroke="#667799" stroke-width="1" opacity="0.4" transform="rotate(-20,650,130)"/>
+  <!-- Fleet formation -->
+  <polygon points="180,300 165,320 195,320" fill="#aabbdd" opacity="0.3" filter="url(#starGlow)"/>
+  <polygon points="220,310 210,322 230,322" fill="#aabbdd" opacity="0.25"/>
+  <polygon points="150,315 140,327 160,327" fill="#aabbdd" opacity="0.25"/>
+  <!-- Title -->
+  <text x="400" y="200" font-family="Arial Black, Impact, sans-serif" font-size="52" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="3" filter="url(#starGlow)">GALAXY</text>
+  <text x="400" y="268" font-family="Arial Black, Impact, sans-serif" font-size="52" font-weight="900" fill="#8899cc" text-anchor="middle" letter-spacing="3" filter="url(#starGlow)">COMMANDER</text>
+  <text x="400" y="305" font-family="Arial, sans-serif" font-size="16" fill="#6677aa" text-anchor="middle" letter-spacing="4" opacity="0.8">CONQUER THE STARS</text>
+  <!-- Crosshair element -->
+  <circle cx="400" cy="235" r="50" fill="none" stroke="#4466aa" stroke-width="0.5" opacity="0.2"/>
+  <line x1="370" y1="235" x2="350" y2="235" stroke="#4466aa" stroke-width="0.5" opacity="0.3"/>
+  <line x1="430" y1="235" x2="450" y2="235" stroke="#4466aa" stroke-width="0.5" opacity="0.3"/>
+</svg>

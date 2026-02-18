@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#000d0a"/>
+      <stop offset="40%" style="stop-color:#002a1a"/>
+      <stop offset="100%" style="stop-color:#00aa88"/>
+    </linearGradient>
+    <radialGradient id="headlight" cx="50%" cy="55%" r="30%">
+      <stop offset="0%" style="stop-color:#00ffcc;stop-opacity:0.4"/>
+      <stop offset="100%" style="stop-color:#00ffcc;stop-opacity:0"/>
+    </radialGradient>
+    <filter id="speed">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="bigSpeed">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#headlight)"/>
+  <!-- Road with perspective -->
+  <polygon points="300,450 500,450 600,280 200,280" fill="#001a10" opacity="0.6"/>
+  <line x1="400" y1="450" x2="400" y2="280" stroke="#00ffaa" stroke-width="2" opacity="0.4" stroke-dasharray="15,10"/>
+  <line x1="200" y1="280" x2="600" y2="280" stroke="#00ffcc" stroke-width="2" opacity="0.3"/>
+  <!-- Many speed lines -->
+  <line x1="0" y1="170" x2="280" y2="190" stroke="#00ffcc" stroke-width="4" opacity="0.5" filter="url(#speed)"/>
+  <line x1="0" y1="210" x2="320" y2="220" stroke="#00ff88" stroke-width="3" opacity="0.4" filter="url(#speed)"/>
+  <line x1="0" y1="250" x2="250" y2="255" stroke="#00ddaa" stroke-width="2" opacity="0.3"/>
+  <line x1="0" y1="300" x2="180" y2="302" stroke="#00ffcc" stroke-width="2" opacity="0.2"/>
+  <line x1="520" y1="190" x2="800" y2="170" stroke="#00ffcc" stroke-width="4" opacity="0.5" filter="url(#speed)"/>
+  <line x1="480" y1="220" x2="800" y2="210" stroke="#00ff88" stroke-width="3" opacity="0.4" filter="url(#speed)"/>
+  <line x1="550" y1="255" x2="800" y2="250" stroke="#00ddaa" stroke-width="2" opacity="0.3"/>
+  <line x1="620" y1="302" x2="800" y2="300" stroke="#00ffcc" stroke-width="2" opacity="0.2"/>
+  <!-- Drift smoke -->
+  <ellipse cx="350" cy="380" rx="60" ry="20" fill="#00ffcc" opacity="0.08" filter="url(#bigSpeed)"/>
+  <ellipse cx="450" cy="390" rx="70" ry="25" fill="#00ff88" opacity="0.06" filter="url(#bigSpeed)"/>
+  <!-- Speedometer hint -->
+  <circle cx="700" cy="380" r="40" fill="none" stroke="#00ffcc" stroke-width="2" opacity="0.2"/>
+  <line x1="700" y1="380" x2="725" y2="360" stroke="#00ffcc" stroke-width="2" opacity="0.4"/>
+  <!-- Title -->
+  <text x="400" y="200" font-family="Arial Black, Impact, sans-serif" font-size="80" font-weight="900" fill="#00ffcc" text-anchor="middle" font-style="italic" filter="url(#bigSpeed)">TURBO</text>
+  <text x="400" y="285" font-family="Arial Black, Impact, sans-serif" font-size="80" font-weight="900" fill="#ffffff" text-anchor="middle" font-style="italic" filter="url(#bigSpeed)">DRIFT</text>
+  <text x="400" y="325" font-family="Arial, sans-serif" font-size="16" fill="#00ffaa" text-anchor="middle" letter-spacing="6" opacity="0.8">FEEL THE RUSH OF ADRENALINE</text>
+  <!-- Neon border accents -->
+  <line x1="20" y1="20" x2="120" y2="20" stroke="#00ffcc" stroke-width="2" opacity="0.5"/>
+  <line x1="20" y1="20" x2="20" y2="80" stroke="#00ffcc" stroke-width="2" opacity="0.5"/>
+  <line x1="680" y1="430" x2="780" y2="430" stroke="#00ffcc" stroke-width="2" opacity="0.5"/>
+  <line x1="780" y1="430" x2="780" y2="370" stroke="#00ffcc" stroke-width="2" opacity="0.5"/>
+</svg>

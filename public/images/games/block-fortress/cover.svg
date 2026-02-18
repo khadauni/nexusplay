@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#000d22"/>
+      <stop offset="40%" style="stop-color:#001a44"/>
+      <stop offset="100%" style="stop-color:#aa5500"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="40%">
+      <stop offset="0%" style="stop-color:#ff8800;stop-opacity:0.25"/>
+      <stop offset="100%" style="stop-color:#ff8800;stop-opacity:0"/>
+    </radialGradient>
+    <filter id="blockGlow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="fireGlow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <!-- Grid floor -->
+  <g opacity="0.2">
+    <line x1="0" y1="370" x2="800" y2="370" stroke="#3366cc" stroke-width="1"/>
+    <line x1="0" y1="395" x2="800" y2="395" stroke="#3366cc" stroke-width="1" opacity="0.7"/>
+    <line x1="0" y1="420" x2="800" y2="420" stroke="#3366cc" stroke-width="1" opacity="0.5"/>
+    <line x1="100" y1="370" x2="50" y2="450" stroke="#3366cc" stroke-width="1" opacity="0.5"/>
+    <line x1="250" y1="370" x2="220" y2="450" stroke="#3366cc" stroke-width="1" opacity="0.5"/>
+    <line x1="400" y1="370" x2="400" y2="450" stroke="#3366cc" stroke-width="1" opacity="0.5"/>
+    <line x1="550" y1="370" x2="580" y2="450" stroke="#3366cc" stroke-width="1" opacity="0.5"/>
+    <line x1="700" y1="370" x2="750" y2="450" stroke="#3366cc" stroke-width="1" opacity="0.5"/>
+  </g>
+  <!-- Left fortress wall -->
+  <rect x="50" y="280" width="60" height="90" fill="#1a3388" stroke="#3366cc" stroke-width="2" opacity="0.7"/>
+  <rect x="110" y="300" width="60" height="70" fill="#1a3388" stroke="#3366cc" stroke-width="2" opacity="0.65"/>
+  <rect x="50" y="260" width="60" height="25" fill="#ff7700" stroke="#ff9933" stroke-width="1" opacity="0.7"/>
+  <rect x="110" y="280" width="60" height="25" fill="#ff7700" stroke="#ff9933" stroke-width="1" opacity="0.65"/>
+  <!-- Right fortress wall -->
+  <rect x="630" y="280" width="60" height="90" fill="#1a3388" stroke="#3366cc" stroke-width="2" opacity="0.7"/>
+  <rect x="690" y="300" width="60" height="70" fill="#1a3388" stroke="#3366cc" stroke-width="2" opacity="0.65"/>
+  <rect x="630" y="260" width="60" height="25" fill="#ff7700" stroke="#ff9933" stroke-width="1" opacity="0.7"/>
+  <rect x="690" y="280" width="60" height="25" fill="#ff7700" stroke="#ff9933" stroke-width="1" opacity="0.65"/>
+  <!-- Central keep -->
+  <rect x="330" y="240" width="140" height="130" fill="#152d77" stroke="#3366cc" stroke-width="2" opacity="0.8"/>
+  <rect x="320" y="220" width="160" height="25" fill="#ff6600" stroke="#ff8800" stroke-width="2" opacity="0.8"/>
+  <polygon points="360,220 400,160 440,220" fill="#ff8800" opacity="0.7" filter="url(#blockGlow)"/>
+  <!-- Fire on top -->
+  <ellipse cx="400" cy="155" rx="12" ry="20" fill="#ff6600" opacity="0.6" filter="url(#fireGlow)"/>
+  <ellipse cx="400" cy="150" rx="7" ry="12" fill="#ffcc00" opacity="0.5" filter="url(#fireGlow)"/>
+  <!-- Shield emblem -->
+  <path d="M400,100 L425,112 L425,138 L400,150 L375,138 L375,112 Z" fill="none" stroke="#ffaa33" stroke-width="2.5" opacity="0.5" filter="url(#blockGlow)"/>
+  <text x="400" y="132" font-family="Arial, sans-serif" font-size="18" fill="#ffaa33" text-anchor="middle" opacity="0.5">BF</text>
+  <!-- Enemy arrows/projectiles -->
+  <line x1="50" y1="200" x2="150" y2="260" stroke="#ff4400" stroke-width="2" opacity="0.4"/>
+  <line x1="750" y1="200" x2="650" y2="260" stroke="#ff4400" stroke-width="2" opacity="0.4"/>
+  <circle cx="150" cy="260" r="4" fill="#ff4400" opacity="0.5" filter="url(#blockGlow)"/>
+  <circle cx="650" cy="260" r="4" fill="#ff4400" opacity="0.5" filter="url(#blockGlow)"/>
+  <!-- Title -->
+  <text x="400" y="230" font-family="Arial Black, Impact, sans-serif" font-size="72" font-weight="900" fill="#ff8800" text-anchor="middle" filter="url(#blockGlow)">BLOCK</text>
+  <text x="400" y="310" font-family="Arial Black, Impact, sans-serif" font-size="72" font-weight="900" fill="#ffffff" text-anchor="middle" filter="url(#blockGlow)">FORTRESS</text>
+  <text x="400" y="345" font-family="Arial, sans-serif" font-size="15" fill="#ffaa33" text-anchor="middle" letter-spacing="5" opacity="0.8">BUILD &amp; DEFEND YOUR EMPIRE</text>
+</svg>

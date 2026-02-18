@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a0025"/>
+      <stop offset="50%" style="stop-color:#330040"/>
+      <stop offset="100%" style="stop-color:#ff66aa"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#ff88cc;stop-opacity:0.3"/>
+      <stop offset="100%" style="stop-color:#ff88cc;stop-opacity:0"/>
+    </radialGradient>
+    <filter id="crystalGlow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <!-- Crystal shapes scattered around -->
+  <polygon points="150,120 170,80 190,120 170,135" fill="#ff66cc" opacity="0.5" filter="url(#crystalGlow)"/>
+  <polygon points="640,100 660,65 680,100 660,115" fill="#cc66ff" opacity="0.4" filter="url(#crystalGlow)"/>
+  <polygon points="100,300 115,270 130,300 115,312" fill="#ff88dd" opacity="0.35" filter="url(#crystalGlow)"/>
+  <polygon points="680,310 695,280 710,310 695,322" fill="#dd66ff" opacity="0.3" filter="url(#crystalGlow)"/>
+  <polygon points="300,80 312,55 324,80 312,90" fill="#ff99cc" opacity="0.35"/>
+  <polygon points="500,350 515,320 530,350 515,362" fill="#bb66ff" opacity="0.3"/>
+  <!-- Large center crystal -->
+  <polygon points="400,100 430,60 460,100 460,160 430,190 400,160" fill="none" stroke="#ff88cc" stroke-width="2" opacity="0.3"/>
+  <!-- Sparkle effects -->
+  <g filter="url(#crystalGlow)">
+    <line x1="195" y1="95" x2="210" y2="95" stroke="#fff" stroke-width="1.5" opacity="0.5"/>
+    <line x1="202" y1="88" x2="202" y2="103" stroke="#fff" stroke-width="1.5" opacity="0.5"/>
+    <line x1="655" y1="80" x2="668" y2="80" stroke="#fff" stroke-width="1.5" opacity="0.4"/>
+    <line x1="661" y1="73" x2="661" y2="87" stroke="#fff" stroke-width="1.5" opacity="0.4"/>
+  </g>
+  <!-- Floating dots -->
+  <circle cx="250" cy="200" r="3" fill="#ff88cc" opacity="0.5" filter="url(#crystalGlow)"/>
+  <circle cx="550" cy="180" r="2.5" fill="#cc88ff" opacity="0.4" filter="url(#crystalGlow)"/>
+  <circle cx="350" cy="350" r="2" fill="#ff66aa" opacity="0.4"/>
+  <circle cx="450" cy="380" r="2.5" fill="#cc66ff" opacity="0.35"/>
+  <circle cx="200" cy="250" r="2" fill="#ff99dd" opacity="0.3"/>
+  <circle cx="600" cy="240" r="2" fill="#dd88ff" opacity="0.3"/>
+  <!-- Title -->
+  <text x="400" y="210" font-family="Arial, Helvetica, sans-serif" font-size="60" font-weight="700" fill="#ff88cc" text-anchor="middle" filter="url(#crystalGlow)">CRYSTAL</text>
+  <text x="400" y="280" font-family="Arial, Helvetica, sans-serif" font-size="60" font-weight="700" fill="#ffffff" text-anchor="middle" filter="url(#crystalGlow)">MATCH</text>
+  <text x="400" y="315" font-family="Arial, sans-serif" font-size="16" fill="#ff99cc" text-anchor="middle" opacity="0.8">200+ DAZZLING LEVELS</text>
+</svg>

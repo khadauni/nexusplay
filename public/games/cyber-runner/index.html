@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Runner</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0a0a0f; overflow: hidden; font-family: system-ui, sans-serif; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <script>
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const GROUND_Y = () => canvas.height * 0.75;
+    const GRAVITY = 0.6;
+    const JUMP_FORCE = -13;
+
+    let player = { x: 80, y: GROUND_Y(), w: 30, h: 40, vy: 0, jumping: false, ducking: false };
+    let obstacles = [];
+    let particles = [];
+    let buildings = [];
+    let score = 0;
+    let speed = 5;
+    let gameOver = false;
+    let started = false;
+    const keys = {};
+
+    // Generate buildings
+    for (let i = 0; i < 20; i++) {
+      buildings.push({
+        x: i * 120 + Math.random() * 50,
+        w: 40 + Math.random() * 60,
+        h: 80 + Math.random() * 200,
+        color: `rgba(${Math.random()*30+10}, ${Math.random()*20+10}, ${Math.random()*40+30}, 0.3)`,
+        windows: Math.random() > 0.3,
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      keys[e.key] = true;
+      if (!started && (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w')) started = true;
+    });
+    document.addEventListener('keyup', (e) => { keys[e.key] = false; });
+    canvas.addEventListener('click', () => {
+      if (!started) started = true;
+      else if (gameOver) restart();
+      else if (!player.jumping) { player.vy = JUMP_FORCE; player.jumping = true; }
+    });
+
+    let lastObstacle = 0;
+
+    function spawnObstacle() {
+      const type = Math.random() > 0.4 ? 'low' : 'high';
+      obstacles.push({
+        x: canvas.width + 50,
+        y: type === 'low' ? GROUND_Y() - 30 : GROUND_Y() - 70,
+        w: 20 + Math.random() * 20,
+        h: type === 'low' ? 30 : 20,
+        type,
+        color: ['#a855f7', '#3b82f6', '#ec4899', '#22d3ee'][Math.floor(Math.random() * 4)],
+      });
+    }
+
+    function restart() {
+      player = { x: 80, y: GROUND_Y(), w: 30, h: 40, vy: 0, jumping: false, ducking: false };
+      obstacles = []; score = 0; speed = 5; gameOver = false;
+    }
+
+    function update() {
+      if (!started || gameOver) return;
+
+      score++;
+      speed = 5 + score / 500;
+
+      // Player
+      if ((keys[' '] || keys['ArrowUp'] || keys['w']) && !player.jumping) {
+        player.vy = JUMP_FORCE;
+        player.jumping = true;
+      }
+      player.ducking = keys['ArrowDown'] || keys['s'];
+      const ph = player.ducking ? 25 : 40;
+
+      player.vy += GRAVITY;
+      player.y += player.vy;
+      if (player.y >= GROUND_Y()) {
+        player.y = GROUND_Y();
+        player.vy = 0;
+        player.jumping = false;
+      }
+
+      // Obstacles
+      const now = Date.now();
+      if (now - lastObstacle > Math.max(600, 1500 - score)) {
+        spawnObstacle();
+        lastObstacle = now;
+      }
+
+      for (let i = obstacles.length - 1; i >= 0; i--) {
+        obstacles[i].x -= speed;
+        if (obstacles[i].x < -50) { obstacles.splice(i, 1); continue; }
+
+        // Collision
+        const o = obstacles[i];
+        const py = player.y - ph;
+        if (player.x + player.w > o.x && player.x < o.x + o.w &&
+            py + ph > o.y && py < o.y + o.h) {
+          gameOver = true;
+          for (let j = 0; j < 20; j++) {
+            particles.push({
+              x: player.x + player.w/2, y: player.y - ph/2,
+              vx: (Math.random()-0.5)*10, vy: (Math.random()-0.5)*10,
+              life: 1, color: '#a855f7', size: Math.random()*4+1
+            });
+          }
+        }
+      }
+
+      // Buildings
+      buildings.forEach(b => {
+        b.x -= speed * 0.3;
+        if (b.x + b.w < 0) { b.x = canvas.width + Math.random() * 100; }
+      });
+
+      // Trail particles
+      if (score % 3 === 0) {
+        particles.push({
+          x: player.x, y: player.y,
+          vx: -Math.random()*2, vy: (Math.random()-0.5)*2,
+          life: 0.6, color: '#a855f7', size: Math.random()*3+1
+        });
+      }
+
+      // Update particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        particles[i].x += particles[i].vx;
+        particles[i].y += particles[i].vy;
+        particles[i].life -= 0.02;
+        if (particles[i].life <= 0) particles.splice(i, 1);
+      }
+    }
+
+    function draw() {
+      ctx.fillStyle = '#0a0a0f';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Skyline
+      buildings.forEach(b => {
+        ctx.fillStyle = b.color;
+        ctx.fillRect(b.x, GROUND_Y() - b.h, b.w, b.h);
+        if (b.windows) {
+          for (let wy = GROUND_Y() - b.h + 10; wy < GROUND_Y() - 10; wy += 20) {
+            for (let wx = b.x + 5; wx < b.x + b.w - 5; wx += 15) {
+              ctx.fillStyle = Math.random() > 0.3 ? 'rgba(34,211,238,0.15)' : 'rgba(255,255,255,0.03)';
+              ctx.fillRect(wx, wy, 8, 10);
+            }
+          }
+        }
+      });
+
+      // Ground
+      ctx.fillStyle = '#1a1a24';
+      ctx.fillRect(0, GROUND_Y(), canvas.width, canvas.height - GROUND_Y());
+      ctx.strokeStyle = '#a855f7';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, GROUND_Y());
+      ctx.lineTo(canvas.width, GROUND_Y());
+      ctx.stroke();
+      ctx.lineWidth = 1;
+
+      // Ground glow
+      const grd = ctx.createLinearGradient(0, GROUND_Y(), 0, GROUND_Y() + 30);
+      grd.addColorStop(0, 'rgba(168,85,247,0.15)');
+      grd.addColorStop(1, 'transparent');
+      ctx.fillStyle = grd;
+      ctx.fillRect(0, GROUND_Y(), canvas.width, 30);
+
+      // Particles
+      particles.forEach(p => {
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+
+      // Obstacles
+      obstacles.forEach(o => {
+        ctx.fillStyle = o.color;
+        ctx.shadowColor = o.color;
+        ctx.shadowBlur = 15;
+        ctx.fillRect(o.x, o.y, o.w, o.h);
+        ctx.shadowBlur = 0;
+      });
+
+      // Player
+      if (!gameOver) {
+        const ph = player.ducking ? 25 : 40;
+        ctx.fillStyle = '#a855f7';
+        ctx.shadowColor = '#a855f7';
+        ctx.shadowBlur = 20;
+        ctx.fillRect(player.x, player.y - ph, player.w, ph);
+        ctx.shadowBlur = 0;
+        // Eye
+        ctx.fillStyle = '#22d3ee';
+        ctx.fillRect(player.x + player.w - 10, player.y - ph + 8, 6, 6);
+      }
+
+      // Score
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '600 20px system-ui';
+      ctx.textAlign = 'left';
+      ctx.fillText(`Score: ${score}`, 20, 35);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '400 14px system-ui';
+      ctx.fillText(`Speed: ${speed.toFixed(1)}`, canvas.width - 20, 35);
+
+      // Start screen
+      if (!started) {
+        ctx.fillStyle = 'rgba(10,10,15,0.7)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#22d3ee';
+        ctx.font = '800 42px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('CYBER RUNNER', canvas.width/2, canvas.height/2 - 30);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '400 16px system-ui';
+        ctx.fillText('Press Space / Up to Jump, Down to Duck', canvas.width/2, canvas.height/2 + 15);
+        ctx.fillText('Click or press any key to start', canvas.width/2, canvas.height/2 + 45);
+      }
+
+      // Game over
+      if (gameOver) {
+        ctx.fillStyle = 'rgba(10,10,15,0.7)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '800 42px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('GAME OVER', canvas.width/2, canvas.height/2 - 20);
+        ctx.fillStyle = '#a855f7';
+        ctx.font = '600 22px system-ui';
+        ctx.fillText(`Score: ${score}`, canvas.width/2, canvas.height/2 + 20);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '400 16px system-ui';
+        ctx.fillText('Click to restart', canvas.width/2, canvas.height/2 + 55);
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    function loop() { update(); }
+    setInterval(loop, 1000/60);
+    draw();
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#050015"/>
+      <stop offset="40%" style="stop-color:#150040"/>
+      <stop offset="100%" style="stop-color:#2a2aaa"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="40%" cy="45%" r="40%">
+      <stop offset="0%" style="stop-color:#5555dd;stop-opacity:0.3"/>
+      <stop offset="100%" style="stop-color:#5555dd;stop-opacity:0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="65%" cy="55%" r="30%">
+      <stop offset="0%" style="stop-color:#8855ff;stop-opacity:0.2"/>
+      <stop offset="100%" style="stop-color:#8855ff;stop-opacity:0"/>
+    </radialGradient>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#glow1)"/>
+  <rect width="800" height="450" fill="url(#glow2)"/>
+  <!-- Floating geometric shapes -->
+  <rect x="100" y="60" width="90" height="90" fill="none" stroke="#7b68ee" stroke-width="2" opacity="0.4" transform="rotate(25,145,105)"/>
+  <rect x="620" y="50" width="70" height="70" fill="none" stroke="#9370db" stroke-width="2" opacity="0.35" transform="rotate(-15,655,85)"/>
+  <rect x="80" y="300" width="50" height="50" fill="none" stroke="#6666ff" stroke-width="1.5" opacity="0.3" transform="rotate(40,105,325)"/>
+  <polygon points="680,320 710,370 650,370" fill="none" stroke="#8866ff" stroke-width="2" opacity="0.35"/>
+  <circle cx="350" cy="80" r="40" fill="none" stroke="#7b68ee" stroke-width="1.5" opacity="0.3"/>
+  <circle cx="550" cy="370" r="30" fill="none" stroke="#9370db" stroke-width="1.5" opacity="0.25"/>
+  <!-- Large wireframe cube center -->
+  <g transform="translate(340,120)" opacity="0.25">
+    <polygon points="0,0 60,-30 120,0 60,30" fill="none" stroke="#aaaaff" stroke-width="2"/>
+    <line x1="0" y1="0" x2="0" y2="60" stroke="#aaaaff" stroke-width="2"/>
+    <line x1="120" y1="0" x2="120" y2="60" stroke="#aaaaff" stroke-width="2"/>
+    <line x1="60" y1="30" x2="60" y2="90" stroke="#aaaaff" stroke-width="2"/>
+    <line x1="60" y1="-30" x2="60" y2="30" stroke="#aaaaff" stroke-width="1" opacity="0.5"/>
+    <polygon points="0,60 60,30 120,60 60,90" fill="none" stroke="#aaaaff" stroke-width="2"/>
+  </g>
+  <!-- Light orbs connected by faint lines -->
+  <circle cx="250" cy="170" r="10" fill="#aaaaff" opacity="0.6" filter="url(#softGlow)"/>
+  <circle cx="550" cy="200" r="8" fill="#ccccff" opacity="0.5" filter="url(#softGlow)"/>
+  <circle cx="400" cy="350" r="7" fill="#8888ff" opacity="0.5" filter="url(#softGlow)"/>
+  <line x1="250" y1="170" x2="550" y2="200" stroke="#7b68ee" stroke-width="1" opacity="0.2"/>
+  <line x1="550" y1="200" x2="400" y2="350" stroke="#7b68ee" stroke-width="1" opacity="0.2"/>
+  <line x1="400" y1="350" x2="250" y2="170" stroke="#7b68ee" stroke-width="1" opacity="0.2"/>
+  <!-- Title -->
+  <text x="400" y="230" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="300" fill="#a0a0ff" text-anchor="middle" letter-spacing="6" filter="url(#softGlow)">PUZZLE</text>
+  <text x="400" y="305" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="6" filter="url(#softGlow)">DIMENSION</text>
+  <text x="400" y="345" font-family="Arial, sans-serif" font-size="15" fill="#7b68ee" text-anchor="middle" letter-spacing="8" opacity="0.8">MIND-BENDING SPATIAL PUZZLES</text>
+  <!-- Elegant border -->
+  <rect x="25" y="25" width="750" height="400" fill="none" stroke="#6666ff" stroke-width="1" opacity="0.12" rx="3"/>
+</svg>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puzzle Dimension</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0a0a1a; overflow: hidden; font-family: system-ui, sans-serif; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <script>
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    resize();
+    window.addEventListener('resize', resize);
+
+    // Puzzle game - connect matching colors
+    const GRID = 6;
+    let cellSize, offsetX, offsetY;
+    const colors = ['#a855f7', '#3b82f6', '#06b6d4', '#ec4899', '#22c55e', '#f59e0b'];
+    let board = [];
+    let selected = null;
+    let score = 0;
+    let moves = 30;
+    let combo = 0;
+    let particles = [];
+    let animating = false;
+
+    function calcLayout() {
+      cellSize = Math.min(canvas.width, canvas.height) * 0.12;
+      offsetX = (canvas.width - GRID * cellSize) / 2;
+      offsetY = (canvas.height - GRID * cellSize) / 2 + 20;
+    }
+
+    function initBoard() {
+      board = [];
+      for (let r = 0; r < GRID; r++) {
+        board[r] = [];
+        for (let c = 0; c < GRID; c++) {
+          board[r][c] = Math.floor(Math.random() * colors.length);
+        }
+      }
+      // Ensure no initial matches
+      while (findMatches().length > 0) {
+        for (let r = 0; r < GRID; r++)
+          for (let c = 0; c < GRID; c++)
+            board[r][c] = Math.floor(Math.random() * colors.length);
+      }
+    }
+
+    function findMatches() {
+      const matches = new Set();
+      // Horizontal
+      for (let r = 0; r < GRID; r++) {
+        for (let c = 0; c < GRID - 2; c++) {
+          if (board[r][c] !== -1 && board[r][c] === board[r][c+1] && board[r][c] === board[r][c+2]) {
+            matches.add(`${r},${c}`); matches.add(`${r},${c+1}`); matches.add(`${r},${c+2}`);
+          }
+        }
+      }
+      // Vertical
+      for (let r = 0; r < GRID - 2; r++) {
+        for (let c = 0; c < GRID; c++) {
+          if (board[r][c] !== -1 && board[r][c] === board[r+1][c] && board[r][c] === board[r+2][c]) {
+            matches.add(`${r},${c}`); matches.add(`${r+1},${c}`); matches.add(`${r+2},${c}`);
+          }
+        }
+      }
+      return [...matches].map(s => s.split(',').map(Number));
+    }
+
+    function swap(r1, c1, r2, c2) {
+      const temp = board[r1][c1];
+      board[r1][c1] = board[r2][c2];
+      board[r2][c2] = temp;
+    }
+
+    function spawnParticles(x, y, color) {
+      for (let i = 0; i < 8; i++) {
+        particles.push({
+          x, y, vx: (Math.random() - 0.5) * 6, vy: (Math.random() - 0.5) * 6,
+          life: 1, color, size: Math.random() * 5 + 2
+        });
+      }
+    }
+
+    function processMatches() {
+      const matches = findMatches();
+      if (matches.length === 0) { combo = 0; animating = false; return; }
+      combo++;
+      score += matches.length * 10 * combo;
+      matches.forEach(([r, c]) => {
+        const x = offsetX + c * cellSize + cellSize / 2;
+        const y = offsetY + r * cellSize + cellSize / 2;
+        spawnParticles(x, y, colors[board[r][c]]);
+        board[r][c] = -1;
+      });
+      setTimeout(() => {
+        // Drop
+        for (let c = 0; c < GRID; c++) {
+          let empty = [];
+          for (let r = GRID - 1; r >= 0; r--) {
+            if (board[r][c] === -1) empty.push(r);
+            else if (empty.length > 0) {
+              board[empty.shift()][c] = board[r][c];
+              board[r][c] = -1;
+              empty.push(r);
+            }
+          }
+          for (let i = 0; i < empty.length; i++) {
+            board[empty[i]][c] = Math.floor(Math.random() * colors.length);
+          }
+        }
+        setTimeout(processMatches, 200);
+      }, 300);
+    }
+
+    canvas.addEventListener('click', (e) => {
+      if (animating || moves <= 0) return;
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const c = Math.floor((mx - offsetX) / cellSize);
+      const r = Math.floor((my - offsetY) / cellSize);
+      if (r < 0 || r >= GRID || c < 0 || c >= GRID) return;
+
+      if (!selected) {
+        selected = { r, c };
+      } else {
+        const dr = Math.abs(r - selected.r);
+        const dc = Math.abs(c - selected.c);
+        if ((dr === 1 && dc === 0) || (dr === 0 && dc === 1)) {
+          swap(selected.r, selected.c, r, c);
+          if (findMatches().length > 0) {
+            moves--;
+            animating = true;
+            processMatches();
+          } else {
+            swap(selected.r, selected.c, r, c);
+          }
+        }
+        selected = null;
+      }
+    });
+
+    function draw() {
+      calcLayout();
+      ctx.fillStyle = '#0a0a1a';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Grid bg
+      ctx.fillStyle = 'rgba(255,255,255,0.02)';
+      ctx.fillRect(offsetX - 8, offsetY - 8, GRID * cellSize + 16, GRID * cellSize + 16);
+      ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+      ctx.strokeRect(offsetX - 8, offsetY - 8, GRID * cellSize + 16, GRID * cellSize + 16);
+
+      // Cells
+      for (let r = 0; r < GRID; r++) {
+        for (let c = 0; c < GRID; c++) {
+          const x = offsetX + c * cellSize;
+          const y = offsetY + r * cellSize;
+          const color = board[r][c] >= 0 ? colors[board[r][c]] : 'transparent';
+          const pad = 4;
+
+          if (board[r][c] >= 0) {
+            ctx.fillStyle = color;
+            ctx.shadowColor = color;
+            ctx.shadowBlur = 12;
+            ctx.beginPath();
+            ctx.roundRect(x + pad, y + pad, cellSize - pad * 2, cellSize - pad * 2, 8);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+          }
+
+          if (selected && selected.r === r && selected.c === c) {
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.roundRect(x + 2, y + 2, cellSize - 4, cellSize - 4, 10);
+            ctx.stroke();
+            ctx.lineWidth = 1;
+          }
+        }
+      }
+
+      // Particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx; p.y += p.vy; p.life -= 0.025;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      // UI
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '600 22px system-ui';
+      ctx.textAlign = 'left';
+      ctx.fillText(`Score: ${score}`, 20, 35);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = moves > 5 ? '#94a3b8' : '#ef4444';
+      ctx.fillText(`Moves: ${moves}`, canvas.width - 20, 35);
+      if (combo > 1) {
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#a855f7';
+        ctx.font = '700 18px system-ui';
+        ctx.fillText(`${combo}x COMBO!`, canvas.width / 2, 35);
+      }
+
+      // Game over
+      if (moves <= 0 && !animating) {
+        ctx.fillStyle = 'rgba(10,10,26,0.8)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#fff';
+        ctx.font = '800 42px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('GAME OVER', canvas.width / 2, canvas.height / 2 - 20);
+        ctx.font = '600 22px system-ui';
+        ctx.fillStyle = '#a855f7';
+        ctx.fillText(`Final Score: ${score}`, canvas.width / 2, canvas.height / 2 + 20);
+        ctx.font = '400 16px system-ui';
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText('Click to restart', canvas.width / 2, canvas.height / 2 + 60);
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    calcLayout();
+    initBoard();
+    canvas.addEventListener('click', (e) => {
+      if (moves <= 0 && !animating) {
+        score = 0; moves = 30; combo = 0;
+        initBoard();
+      }
+    });
+    draw();
+  </script>
+</body>
+</html>

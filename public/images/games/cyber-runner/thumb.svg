@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#000d0d"/>
+      <stop offset="50%" style="stop-color:#003333"/>
+      <stop offset="100%" style="stop-color:#00ff88"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#00ff66;stop-opacity:0.3"/>
+      <stop offset="100%" style="stop-color:#00ff66;stop-opacity:0"/>
+    </radialGradient>
+    <filter id="neonGlow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <!-- Cyberpunk cityscape silhouette -->
+  <rect x="50" y="300" width="40" height="150" fill="#002020" opacity="0.8"/>
+  <rect x="100" y="250" width="50" height="200" fill="#001a1a" opacity="0.7"/>
+  <rect x="160" y="280" width="35" height="170" fill="#002020" opacity="0.75"/>
+  <rect x="220" y="230" width="60" height="220" fill="#001a1a" opacity="0.65"/>
+  <rect x="580" y="270" width="45" height="180" fill="#002020" opacity="0.75"/>
+  <rect x="640" y="240" width="55" height="210" fill="#001a1a" opacity="0.7"/>
+  <rect x="710" y="290" width="40" height="160" fill="#002020" opacity="0.8"/>
+  <rect x="760" y="260" width="45" height="190" fill="#001a1a" opacity="0.65"/>
+  <!-- Neon signs on buildings -->
+  <rect x="110" y="265" width="30" height="8" fill="#00ff88" opacity="0.5" filter="url(#neonGlow)"/>
+  <rect x="650" y="255" width="35" height="8" fill="#00ffcc" opacity="0.4" filter="url(#neonGlow)"/>
+  <rect x="230" y="245" width="40" height="6" fill="#00ff66" opacity="0.4" filter="url(#neonGlow)"/>
+  <!-- Running figure silhouette hint -->
+  <circle cx="400" cy="280" r="12" fill="#00ff88" opacity="0.15"/>
+  <line x1="400" y1="292" x2="400" y2="330" stroke="#00ff88" stroke-width="3" opacity="0.15"/>
+  <line x1="400" y1="310" x2="385" y2="340" stroke="#00ff88" stroke-width="3" opacity="0.15"/>
+  <line x1="400" y1="310" x2="420" y2="340" stroke="#00ff88" stroke-width="3" opacity="0.15"/>
+  <line x1="400" y1="305" x2="380" y2="318" stroke="#00ff88" stroke-width="3" opacity="0.15"/>
+  <line x1="400" y1="305" x2="425" y2="295" stroke="#00ff88" stroke-width="3" opacity="0.15"/>
+  <!-- Digital rain effect -->
+  <text x="320" y="120" font-family="monospace" font-size="12" fill="#00ff66" opacity="0.3">01101</text>
+  <text x="450" y="100" font-family="monospace" font-size="10" fill="#00ff88" opacity="0.25">10010</text>
+  <text x="550" y="140" font-family="monospace" font-size="11" fill="#00ffcc" opacity="0.2">11001</text>
+  <text x="200" y="150" font-family="monospace" font-size="10" fill="#00ff66" opacity="0.2">01110</text>
+  <!-- Title -->
+  <text x="400" y="200" font-family="Arial Black, Impact, sans-serif" font-size="62" font-weight="900" fill="#00ff88" text-anchor="middle" filter="url(#neonGlow)">CYBER</text>
+  <text x="400" y="270" font-family="Arial Black, Impact, sans-serif" font-size="62" font-weight="900" fill="#ffffff" text-anchor="middle" filter="url(#neonGlow)">RUNNER</text>
+  <text x="400" y="310" font-family="monospace" font-size="16" fill="#00ffcc" text-anchor="middle" opacity="0.8">HACK THE SYSTEM</text>
+  <!-- Glitch lines -->
+  <rect x="0" y="185" width="800" height="2" fill="#00ff88" opacity="0.15"/>
+  <rect x="0" y="255" width="800" height="1" fill="#00ffcc" opacity="0.1"/>
+</svg>

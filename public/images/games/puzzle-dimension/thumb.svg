@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0020"/>
+      <stop offset="50%" style="stop-color:#1a0050"/>
+      <stop offset="100%" style="stop-color:#3333cc"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#6666ff;stop-opacity:0.3"/>
+      <stop offset="100%" style="stop-color:#6666ff;stop-opacity:0"/>
+    </radialGradient>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <ellipse cx="400" cy="225" rx="350" ry="200" fill="url(#glow)"/>
+  <!-- Geometric shapes -->
+  <rect x="180" y="100" width="80" height="80" fill="none" stroke="#7b68ee" stroke-width="2" opacity="0.5" transform="rotate(15,220,140)"/>
+  <rect x="540" y="80" width="60" height="60" fill="none" stroke="#9370db" stroke-width="2" opacity="0.4" transform="rotate(-20,570,110)"/>
+  <polygon points="400,60 430,110 370,110" fill="none" stroke="#6666ff" stroke-width="2" opacity="0.5"/>
+  <circle cx="130" cy="280" r="35" fill="none" stroke="#7b68ee" stroke-width="2" opacity="0.4"/>
+  <circle cx="670" cy="300" r="25" fill="none" stroke="#9370db" stroke-width="2" opacity="0.3"/>
+  <!-- Floating cube wireframe -->
+  <g transform="translate(600,150)" opacity="0.4">
+    <polygon points="0,0 40,-20 80,0 40,20" fill="none" stroke="#7b68ee" stroke-width="1.5"/>
+    <line x1="0" y1="0" x2="0" y2="40" stroke="#7b68ee" stroke-width="1.5"/>
+    <line x1="80" y1="0" x2="80" y2="40" stroke="#7b68ee" stroke-width="1.5"/>
+    <line x1="40" y1="20" x2="40" y2="60" stroke="#7b68ee" stroke-width="1.5"/>
+    <polygon points="0,40 40,20 80,40 40,60" fill="none" stroke="#7b68ee" stroke-width="1.5"/>
+  </g>
+  <!-- Light orbs -->
+  <circle cx="300" cy="150" r="8" fill="#a0a0ff" opacity="0.7" filter="url(#softGlow)"/>
+  <circle cx="500" cy="300" r="6" fill="#c0c0ff" opacity="0.6" filter="url(#softGlow)"/>
+  <circle cx="200" cy="350" r="5" fill="#8080ff" opacity="0.5" filter="url(#softGlow)"/>
+  <!-- Title -->
+  <text x="400" y="210" font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="300" fill="#a0a0ff" text-anchor="middle" letter-spacing="4" filter="url(#softGlow)">PUZZLE</text>
+  <text x="400" y="280" font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="4" filter="url(#softGlow)">DIMENSION</text>
+  <text x="400" y="315" font-family="Arial, sans-serif" font-size="16" fill="#7b68ee" text-anchor="middle" opacity="0.8">BEND SPACE &amp; GRAVITY</text>
+  <!-- Subtle border -->
+  <rect x="30" y="30" width="740" height="390" fill="none" stroke="#6666ff" stroke-width="1" opacity="0.15" rx="5"/>
+</svg>
