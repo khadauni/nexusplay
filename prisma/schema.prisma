@@ -1,0 +1,451 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = []
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// AUTH & USER SYSTEM
+// ==========================================
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+  password      String?   // For credentials auth
+  bio           String?   @db.Text
+  role          UserRole  @default(PLAYER)
+  xp            Int       @default(0)
+  level         Int       @default(1)
+  streak        Int       @default(0)
+  longestStreak Int       @default(0)
+  lastPlayedAt  DateTime?
+  isOnline      Boolean   @default(false)
+  status        String?   @default("offline") // online, offline, in-game, away
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Auth relations
+  accounts Account[]
+  sessions Session[]
+
+  // Gaming relations
+  favorites     Favorite[]
+  ratings       Rating[]
+  comments      Comment[]
+  playHistory   PlaySession[]
+  achievements  UserAchievement[]
+  leaderboards  LeaderboardEntry[]
+
+  // Social relations
+  sentFriendRequests     Friendship[] @relation("FriendRequestSender")
+  receivedFriendRequests Friendship[] @relation("FriendRequestReceiver")
+  activities             Activity[]
+
+  // Engagement
+  dailyRewards  DailyReward[]
+  commentLikes  CommentLike[]
+
+  @@index([email])
+  @@index([role])
+  @@index([xp])
+  @@index([level])
+}
+
+enum UserRole {
+  PLAYER
+  MODERATOR
+  DEVELOPER
+  ADMIN
+}
+
+// NextAuth adapter models
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ==========================================
+// GAMES & CATEGORIES
+// ==========================================
+
+model Game {
+  id               String   @id @default(cuid())
+  slug             String   @unique
+  title            String
+  description      String   @db.Text
+  shortDescription String
+  instructions     String   @db.Text
+  tags             String[] // Array of tag strings
+  gameType         GameType @default(GAME_2D)
+  thumbnail        String
+  coverImage       String
+  screenshots      String[]
+  developer        String
+  version          String
+  controls         Json     // { type: [], keyboardControls: {} }
+  minWidth         Int?
+  aspectRatio      String?
+  playCount        Int      @default(0)
+  totalPlayTime    Int      @default(0) // seconds
+  rating           Float    @default(0)
+  ratingCount      Int      @default(0)
+  featured         Boolean  @default(false)
+  isNew            Boolean  @default(false)
+  isTrending       Boolean  @default(false)
+  isMultiplayer    Boolean  @default(false)
+  maxPlayers       Int      @default(1)
+  bundlePath       String
+  bundleSize       Int
+  publishedAt      DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  createdAt        DateTime @default(now())
+
+  // Relations
+  categories   GameCategory[]
+  favorites    Favorite[]
+  ratings      Rating[]
+  comments     Comment[]
+  playSessions PlaySession[]
+  achievements Achievement[]
+  leaderboards Leaderboard[]
+
+  @@index([slug])
+  @@index([featured])
+  @@index([isTrending])
+  @@index([isNew])
+  @@index([playCount])
+  @@index([rating])
+  @@index([publishedAt])
+}
+
+enum GameType {
+  GAME_2D
+  GAME_3D
+}
+
+model Category {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String   @db.Text
+  icon        String
+  color       String
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  games GameCategory[]
+
+  @@index([slug])
+}
+
+model GameCategory {
+  gameId     String
+  categoryId String
+
+  game     Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([gameId, categoryId])
+  @@index([categoryId])
+}
+
+// ==========================================
+// USER ENGAGEMENT
+// ==========================================
+
+model Favorite {
+  id        String   @id @default(cuid())
+  userId    String
+  gameId    String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, gameId])
+  @@index([userId])
+  @@index([gameId])
+}
+
+model PlaySession {
+  id        String   @id @default(cuid())
+  userId    String
+  gameId    String
+  duration  Int      @default(0) // seconds
+  score     Int?
+  startedAt DateTime @default(now())
+  endedAt   DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([gameId])
+  @@index([startedAt])
+  @@index([userId, gameId])
+}
+
+model Rating {
+  id        String   @id @default(cuid())
+  userId    String
+  gameId    String
+  score     Int      // 1-5
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, gameId])
+  @@index([gameId])
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  userId    String
+  gameId    String
+  content   String   @db.Text
+  parentId  String?  // For replies
+  isEdited  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game    Game          @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  parent  Comment?      @relation("CommentReplies", fields: [parentId], references: [id], onDelete: SetNull)
+  replies Comment[]     @relation("CommentReplies")
+  likes   CommentLike[]
+
+  @@index([gameId])
+  @@index([userId])
+  @@index([parentId])
+  @@index([createdAt])
+}
+
+model CommentLike {
+  id        String   @id @default(cuid())
+  userId    String
+  commentId String
+  createdAt DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  comment Comment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, commentId])
+}
+
+// ==========================================
+// ACHIEVEMENTS & GAMIFICATION
+// ==========================================
+
+model Achievement {
+  id          String           @id @default(cuid())
+  slug        String           @unique
+  name        String
+  description String
+  icon        String           // emoji or icon name
+  xpReward    Int              @default(10)
+  rarity      AchievementRarity @default(COMMON)
+  category    AchievementCategory @default(GENERAL)
+  condition   Json             // { type: 'play_count', threshold: 10, gameId?: '...' }
+  gameId      String?          // null = platform-wide achievement
+  createdAt   DateTime         @default(now())
+
+  game  Game?             @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  users UserAchievement[]
+
+  @@index([category])
+  @@index([rarity])
+  @@index([gameId])
+}
+
+enum AchievementRarity {
+  COMMON
+  UNCOMMON
+  RARE
+  EPIC
+  LEGENDARY
+}
+
+enum AchievementCategory {
+  GENERAL       // Platform-wide (play X games, etc.)
+  SOCIAL        // Add friends, write reviews
+  EXPLORER      // Try different categories
+  DEDICATED     // Streaks, daily logins
+  COMPETITIVE   // Leaderboard positions
+  COLLECTOR     // Favorite games, etc.
+}
+
+model UserAchievement {
+  id            String   @id @default(cuid())
+  userId        String
+  achievementId String
+  unlockedAt    DateTime @default(now())
+  progress      Int      @default(0) // For partial progress tracking
+  isComplete    Boolean  @default(true)
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievement Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, achievementId])
+  @@index([userId])
+}
+
+// ==========================================
+// LEADERBOARDS
+// ==========================================
+
+model Leaderboard {
+  id        String          @id @default(cuid())
+  gameId    String
+  name      String          // "High Score", "Fastest Time", etc.
+  type      LeaderboardType @default(HIGH_SCORE)
+  period    LeaderboardPeriod @default(ALL_TIME)
+  createdAt DateTime        @default(now())
+
+  game    Game               @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  entries LeaderboardEntry[]
+
+  @@unique([gameId, type, period])
+  @@index([gameId])
+}
+
+enum LeaderboardType {
+  HIGH_SCORE
+  FASTEST_TIME
+  MOST_PLAYS
+  LONGEST_SESSION
+}
+
+enum LeaderboardPeriod {
+  DAILY
+  WEEKLY
+  MONTHLY
+  ALL_TIME
+}
+
+model LeaderboardEntry {
+  id            String   @id @default(cuid())
+  leaderboardId String
+  userId        String
+  score         Int
+  metadata      Json?    // Extra data (level reached, time, etc.)
+  submittedAt   DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  leaderboard Leaderboard @relation(fields: [leaderboardId], references: [id], onDelete: Cascade)
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([leaderboardId, userId])
+  @@index([leaderboardId, score(sort: Desc)])
+  @@index([userId])
+}
+
+// ==========================================
+// SOCIAL
+// ==========================================
+
+model Friendship {
+  id         String           @id @default(cuid())
+  senderId   String
+  receiverId String
+  status     FriendshipStatus @default(PENDING)
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+
+  sender   User @relation("FriendRequestSender", fields: [senderId], references: [id], onDelete: Cascade)
+  receiver User @relation("FriendRequestReceiver", fields: [receiverId], references: [id], onDelete: Cascade)
+
+  @@unique([senderId, receiverId])
+  @@index([receiverId])
+  @@index([status])
+}
+
+enum FriendshipStatus {
+  PENDING
+  ACCEPTED
+  BLOCKED
+}
+
+model Activity {
+  id        String       @id @default(cuid())
+  userId    String
+  type      ActivityType
+  data      Json         // { gameId, achievementId, score, etc. }
+  createdAt DateTime     @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+enum ActivityType {
+  GAME_PLAYED
+  ACHIEVEMENT_UNLOCKED
+  FRIEND_ADDED
+  RATING_GIVEN
+  COMMENT_POSTED
+  LEVEL_UP
+  HIGH_SCORE
+  STREAK_MILESTONE
+}
+
+// ==========================================
+// ENGAGEMENT LOOPS
+// ==========================================
+
+model DailyReward {
+  id        String   @id @default(cuid())
+  userId    String
+  day       Int      // Day number in streak (1, 2, 3...)
+  xpAwarded Int
+  claimedAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([claimedAt])
+}

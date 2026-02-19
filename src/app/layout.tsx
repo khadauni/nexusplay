@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, Space_Grotesk } from 'next/font/google';
 import { Analytics } from '@/components/shared/Analytics';
+import { AuthProvider } from '@/components/auth/AuthProvider';
+import { AchievementToast } from '@/components/game/AchievementToast';
 import './globals.css';
 
 const inter = Inter({
@@ -88,7 +90,10 @@ export default function RootLayout({
           <div className="absolute -bottom-[30%] left-[20%] w-[60%] h-[60%] rounded-full bg-accent-cyan/[0.025] blur-[140px]" />
         </div>
 
-        {children}
+        <AuthProvider>
+          {children}
+          <AchievementToast />
+        </AuthProvider>
         <Analytics />
       </body>
     </html>

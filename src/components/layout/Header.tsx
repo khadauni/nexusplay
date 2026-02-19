@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { MobileNav } from './MobileNav';
+import { UserMenu } from '@/components/auth/UserMenu';
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -120,6 +121,11 @@ export function Header() {
                   <path d="m21 21-4.35-4.35" />
                 </svg>
               </Link>
+
+              {/* User menu */}
+              <div className="hidden md:block">
+                <UserMenu />
+              </div>
 
               {/* Mobile hamburger */}
               <button

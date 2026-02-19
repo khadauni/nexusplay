@@ -5,6 +5,9 @@ import { GameInfo } from '@/components/game/GameInfo';
 import { RelatedGames } from '@/components/game/RelatedGames';
 import { ShareButtons } from '@/components/game/ShareButtons';
 import { FavoriteButton } from '@/components/game/FavoriteButton';
+import { StarRating } from '@/components/game/StarRating';
+import { CommentsSection } from '@/components/game/CommentsSection';
+import { GameLeaderboard } from '@/components/game/GameLeaderboard';
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { getGameBySlug, getAllGames } from '@/lib/games';
 
@@ -94,19 +97,30 @@ export default async function GamePage({ params }: GamePageProps) {
             <div className="lg:col-span-2 space-y-4">
               <GamePlayer game={game} />
 
-              {/* Share & Favorite bar */}
+              {/* Share, Rate & Favorite bar */}
               <div className="flex items-center justify-between flex-wrap gap-3 px-1">
-                <ShareButtons
-                  title={game.title}
-                  url={`${process.env.NEXT_PUBLIC_SITE_URL || 'https://nexusplay.com'}/games/${game.slug}`}
-                />
+                <div className="flex items-center gap-4 flex-wrap">
+                  <ShareButtons
+                    title={game.title}
+                    url={`${process.env.NEXT_PUBLIC_SITE_URL || 'https://nexusplay.com'}/games/${game.slug}`}
+                  />
+                  <StarRating
+                    slug={game.slug}
+                    initialRating={game.rating}
+                    ratingCount={game.ratingCount}
+                  />
+                </div>
                 <FavoriteButton slug={game.slug} />
               </div>
+
+              {/* Comments */}
+              <CommentsSection slug={game.slug} />
             </div>
 
-            {/* Game info - takes 1/3 on desktop */}
-            <div className="lg:col-span-1">
+            {/* Game info + leaderboard - takes 1/3 on desktop */}
+            <div className="lg:col-span-1 space-y-6">
               <GameInfo game={game} />
+              <GameLeaderboard slug={game.slug} />
             </div>
           </div>
 
